@@ -1,0 +1,25 @@
+{
+  "boardFile": "kicad/remote-flash-probe.kicad_pcb",
+  "reportFile": "dist/reports/toolkit-kicad-drc.txt",
+  "kicadCli": "C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.exe",
+  "forbiddenDrcTypes": [
+    "clearance",
+    "shorting_items",
+    "tracks_crossing",
+    "track_dangling",
+    "via_dangling",
+    "isolated_copper",
+    "starved_thermal"
+  ],
+  "allowedDrcTypes": [
+    "copper_edge_clearance",
+    "hole_clearance",
+    "lib_footprint_issues",
+    "nonmirrored_text_on_back_layer",
+    "silk_over_copper",
+    "silk_overlap",
+    "text_height",
+    "text_thickness",
+    "unconnected_items"
+  ]
+}

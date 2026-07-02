@@ -1,0 +1,41 @@
+{
+  "name": "remote-flash-probe-tscircuit",
+  "version": "1.0.0",
+  "description": "ESP32-S3 remote STM32 SWD/UART flashing probe — controlled Phase 3 routing",
+  "main": "index.circuit.tsx",
+  "keywords": [
+    "tscircuit",
+    "circuit",
+    "pcb",
+    "electronics"
+  ],
+  "scripts": {
+    "dev": "node scripts/run-tsci.mjs dev",
+    "build": "node scripts/run-tsci.mjs build",
+    "preview": "node scripts/run-tsci.mjs build --pcb-png --pcb-svgs --schematic-svgs --site && node scripts/generate-clean-pcb-preview.mjs",
+    "preview:clean": "node scripts/generate-clean-pcb-preview.mjs",
+    "preview:3d": "node scripts/run-tsci.mjs build --3d-png",
+    "check:netlist": "node scripts/run-tsci.mjs check netlist",
+    "check:pins": "node scripts/run-tsci.mjs check pin_specification",
+    "check:schematic": "node scripts/run-tsci.mjs check schematic-placement",
+    "check:placement": "node scripts/run-tsci.mjs check placement",
+    "check:phase1": "node scripts/check-phase1.mjs",
+    "check:phase2": "node scripts/check-phase2.mjs",
+    "check:phase3": "node scripts/check-phase3.mjs",
+    "check:phase4": "node scripts/check-phase4.mjs",
+    "bom": "node scripts/generate-bom.mjs",
+    "fab:jlcpcb": "npm run bom && node scripts/generate-jlcpcb-fab.mjs && npm run check:phase4",
+    "verify": "npm run typecheck && npm run check:netlist && npm run check:pins && npm run check:schematic && npm run check:placement && npm run build && npm run preview:clean && npm run check:phase1 && npm run check:phase2 && npm run bom",
+    "verify:phase3": "npm run check:phase3",
+    "start": "npm run dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/react": "19.2.17",
+    "bun": "1.3.14",
+    "circuit-to-svg": "0.0.367",
+    "tscircuit": "0.0.1976",
+    "typescript": "5.9.3"
+  }
+}

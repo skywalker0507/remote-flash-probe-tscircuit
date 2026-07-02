@@ -1,0 +1,21 @@
+{
+  "boardFile": "kicad/REPLACE_ME.kicad_pcb",
+  "reportFile": "dist/reports/kicad-drc.txt",
+  "kicadCli": "C:\\Program Files\\KiCad\\10.0\\bin\\kicad-cli.exe",
+  "forbiddenDrcTypes": [
+    "clearance",
+    "shorting_items",
+    "tracks_crossing",
+    "track_dangling",
+    "via_dangling",
+    "isolated_copper",
+    "starved_thermal"
+  ],
+  "allowedDrcTypes": [
+    "lib_footprint_issues",
+    "silk_over_copper",
+    "silk_overlap",
+    "text_height",
+    "text_thickness"
+  ]
+}
