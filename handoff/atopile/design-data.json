@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "remote-flash-probe-tscircuit",
+    "commit": "45b7c52",
+    "tag": "rev-a-fabrication-baseline",
+    "revision": "Rev A engineering prototype"
+  },
+  "product": {
+    "name": "ESP32-S3 Remote Flash Probe",
+    "purpose": [
+      "Connect to a server over Wi-Fi",
+      "Download STM32 firmware",
+      "Erase, program and verify STM32 targets over SWD",
+      "Control target NRST",
+      "Continuously receive target UART logs",
+      "Upload status, results and logs",
+      "Recover targets remotely through BOOT0 and NRST"
+    ],
+    "supportedTargetVoltageV": {
+      "minimum": 3.0,
+      "nominal": 3.3,
+      "maximum": 3.6
+    },
+    "unsupportedTargetVoltages": [
+      "1.8 V",
+      "5 V"
+    ],
+    "targetPowerPolicy": "The target powers itself. The probe never supplies target power. VTREF is sense/reference input only."
+  },
+  "board": {
+    "widthMm": 92,
+    "heightMm": 48,
+    "thicknessMm": 1.6,
+    "layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "B.Cu"
+    ],
+    "layerPolicy": {
+      "F.Cu": "Components, critical signals, USB and switching-power loop",
+      "In1.Cu": "Uninterrupted primary GND reference; no signal tracks",
+      "In2.Cu": "Power distribution and selected slow signals",
+      "B.Cu": "Slow signals plus GND fill"
+    },
+    "mountingHoles": [
+      {
+        "name": "H1",
+        "xMm": -42,
+        "yMm": 20,
+        "diameterMm": 3.2,
+        "hardwareKeepoutDiameterMm": 7
+      },
+      {
+        "name": "H2",
+        "xMm": 42,
+        "yMm": 20,
+        "diameterMm": 3.2,
+        "hardwareKeepoutDiameterMm": 7
+      },
+      {
+        "name": "H3",
+        "xMm": -42,
+        "yMm": -20,
+        "diameterMm": 3.2,
+        "hardwareKeepoutDiameterMm": 7
+      },
+      {
+        "name": "H4",
+        "xMm": 42,
+        "yMm": -20,
+        "diameterMm": 3.2,
+        "hardwareKeepoutDiameterMm": 7
+      }
+    ],
+    "antennaKeepout": {
+      "centerXmm": -11,
+      "centerYmm": 27,
+      "widthMm": 18,
+      "heightMm": 6,
+      "layers": "all copper and component layers",
+      "rule": "No components, pads, tracks, vias, copper pours, mounting hardware or nearby enclosure metal"
+    },
+    "placementIntent": {
+      "usb": "Left board edge",
+      "buck": "Lower left, close to USB input and away from antenna",
+      "esp32": "Top edge with antenna facing outward",
+      "isolationAndRecovery": "Center-right between ESP32 and target connectors",
+      "targetConnectors": "Right board edge",
+      "j3MatingDirection": "Outward through right edge",
+      "buttonsLedsExpansion": "Lower edge"
+    }
+  },
+  "gpio": {
+    "GPIO0": "BOOT/provision button, 10k pull-up, button to GND",
+    "GPIO1": "SWDIO",
+    "GPIO2": "SWCLK",
+    "GPIO4": "Target NRST control, high asserts open-drain pull-down",
+    "GPIO5": "Target UART RX, receives TARGET_TX",
+    "GPIO6": "Target UART TX, drives TARGET_RX",
+    "GPIO7": "BOOT0 control",
+    "GPIO8": "VTREF ADC sense",
+    "GPIO9": "TARGET_ENABLE, active-high request into inverting hardware interlock",
+    "GPIO10": "Expansion",
+    "GPIO11": "Expansion",
+    "GPIO12": "Expansion",
+    "GPIO13": "Expansion",
+    "GPIO14": "Expansion",
+    "GPIO19": "Native USB D-",
+    "GPIO20": "Native USB D+",
+    "GPIO21": "Status LED, active high"
+  },
+  "prohibitedGpio": [
+    "GPIO3",
+    "GPIO45",
+    "GPIO46",
+    "module-internal Flash/PSRAM signals"
+  ],
+  "targetConnectorPinout": [
+    {
+      "pin": 1,
+      "signal": "GND",
+      "direction": "common reference"
+    },
+    {
+      "pin": 2,
+      "signal": "VTREF",
+      "direction": "target to probe, sense/reference only"
+    },
+    {
+      "pin": 3,
+      "signal": "SWDIO",
+      "direction": "bidirectional"
+    },
+    {
+      "pin": 4,
+      "signal": "SWCLK",
+      "direction": "probe to target"
+    },
+    {
+      "pin": 5,
+      "signal": "NRST",
+      "direction": "probe open-drain pull-down only"
+    },
+    {
+      "pin": 6,
+      "signal": "TARGET_TX",
+      "direction": "target to probe"
+    },
+    {
+      "pin": 7,
+      "signal": "TARGET_RX",
+      "direction": "probe to target"
+    },
+    {
+      "pin": 8,
+      "signal": "BOOT0",
+      "direction": "probe-controlled high sourced only from target VTREF"
+    }
+  ],
+  "targetConnectors": {
+    "J2": {
+      "mpn": "TSW-108-07-L-S",
+      "type": "1x8 vertical through-hole, 2.54 mm",
+      "pin1Marking": "rectangular pad, numeral and triangle"
+    },
+    "J3": {
+      "mpn": "SM08B-GHS-TB(LF)(SN)",
+      "type": "JST-GH 1x8 horizontal side-entry SMT, 1.25 mm",
+      "signalPads": 8,
+      "mechanicalPads": 2,
+      "pin1Marking": "numeral and triangle; do not alter exact identical signal-pad land pattern"
+    },
+    "usage": "J2 and J3 are parallel alternate connectors for one target. Connect only one at a time."
+  },
+  "criticalPinMaps": {
+    "ESP32-S3-WROOM-1-N16R8": {
+      "1": "GND1",
+      "2": "3V3",
+      "3": "EN",
+      "4": "GPIO4",
+      "5": "GPIO5",
+      "6": "GPIO6",
+      "7": "GPIO7",
+      "8": "GPIO15",
+      "9": "GPIO16",
+      "10": "GPIO17",
+      "11": "GPIO18",
+      "12": "GPIO8",
+      "13": "GPIO19 / USB_DN",
+      "14": "GPIO20 / USB_DP",
+      "15": "GPIO3",
+      "16": "GPIO46",
+      "17": "GPIO9",
+      "18": "GPIO10",
+      "19": "GPIO11",
+      "20": "GPIO12",
+      "21": "GPIO13",
+      "22": "GPIO14",
+      "23": "GPIO21",
+      "24": "GPIO47",
+      "25": "GPIO48",
+      "26": "GPIO45",
+      "27": "GPIO0",
+      "28": "GPIO35",
+      "29": "GPIO36",
+      "30": "GPIO37",
+      "31": "GPIO38",
+      "32": "GPIO39",
+      "33": "GPIO40",
+      "34": "GPIO41",
+      "35": "GPIO42",
+      "36": "RXD0",
+      "37": "TXD0",
+      "38": "GPIO2",
+      "39": "GPIO1",
+      "40": "GND2",
+      "41": "EPAD/GND"
+    },
+    "USB4105-GF-A": {
+      "1": "A1 GND",
+      "2": "B12 GND",
+      "3": "A4 VBUS",
+      "4": "B9 VBUS",
+      "5": "B8 SBU2 / NC",
+      "6": "A5 CC1",
+      "7": "B7 D-",
+      "8": "A6 D+",
+      "9": "A7 D-",
+      "10": "B6 D+",
+      "11": "A8 SBU1 / NC",
+      "12": "B5 CC2",
+      "13": "B4 VBUS",
+      "14": "A9 VBUS",
+      "15": "B1 GND",
+      "16": "A12 GND",
+      "17": "SH1 shield",
+      "18": "SH2 shield",
+      "19": "SH3 shield",
+      "20": "SH4 shield"
+    },
+    "USBLC6-2SC6": {
+      "1": "IO1_CONNECTOR / D- connector side",
+      "2": "GND",
+      "3": "IO2_CONNECTOR / D+ connector side",
+      "4": "IO2_MCU / D+ MCU side",
+      "5": "VBUS",
+      "6": "IO1_MCU / D- MCU side"
+    },
+    "AP63203WU-7": {
+      "1": "FB",
+      "2": "EN",
+      "3": "VIN",
+      "4": "GND",
+      "5": "SW",
+      "6": "BST"
+    },
+    "TMUX1574PWR": {
+      "1": "SEL",
+      "2": "S1A",
+      "3": "S1B",
+      "4": "D1",
+      "5": "S2A",
+      "6": "S2B",
+      "7": "D2",
+      "8": "GND",
+      "9": "D3",
+      "10": "S3B",
+      "11": "S3A",
+      "12": "D4",
+      "13": "S4B",
+      "14": "S4A",
+      "15": "/EN",
+      "16": "VDD"
+    },
+    "2N7002LT1G": {
+      "1": "GATE",
+      "2": "SOURCE",
+      "3": "DRAIN"
+    },
+    "AO3401A": {
+      "1": "GATE",
+      "2": "SOURCE",
+      "3": "DRAIN"
+    },
+    "AO3400A": {
+      "1": "GATE",
+      "2": "SOURCE",
+      "3": "DRAIN"
+    },
+    "TLV803EA26RDBZR": {
+      "1": "/RESET open drain",
+      "2": "GND",
+      "3": "VDD"
+    }
+  },
+  "tmuxChannels": [
+    {
+      "channel": 1,
+      "probeSide": "D1 / GPIO1 SWDIO",
+      "targetSide": "S1A / SWDIO",
+      "seriesResistanceOhm": 47,
+      "direction": "bidirectional"
+    },
+    {
+      "channel": 2,
+      "probeSide": "D2 / GPIO2 SWCLK",
+      "targetSide": "S2A / SWCLK",
+      "seriesResistanceOhm": 47,
+      "direction": "probe to target"
+    },
+    {
+      "channel": 3,
+      "probeSide": "D3 / GPIO5 UART RX",
+      "targetSide": "S3A / TARGET_TX",
+      "seriesResistanceOhm": 1000,
+      "direction": "target to probe"
+    },
+    {
+      "channel": 4,
+      "probeSide": "D4 / GPIO6 UART TX",
+      "targetSide": "S4A / TARGET_RX",
+      "seriesResistanceOhm": 1000,
+      "direction": "probe to target"
+    }
+  ],
+  "fabrication": {
+    "vendor": "JLCPCB",
+    "stackup": "JLC04161H-3313",
+    "outerCopperOz": 1,
+    "innerCopperOz": 0.5,
+    "outerCopperThicknessMm": 0.035,
+    "innerCopperThicknessMm": 0.0152,
+    "prepreg": "3313",
+    "prepregThicknessMm": 0.0994,
+    "coreThicknessMm": 1.265,
+    "surfaceFinish": "ENIG",
+    "solderMask": "green",
+    "silkscreen": "white",
+    "usbDifferentialImpedanceOhm": 90,
+    "usbTraceWidthMm": 0.2,
+    "usbNominalGapMm": "0.15 to 0.166",
+    "viaProcess": "USB connector via-in-pad requires epoxy filling and copper capping",
+    "panelization": "none",
+    "electricalTest": true
+  },
+  "designState": {
+    "schematicTopologyReviewed": true,
+    "footprintsReviewed": true,
+    "referenceKiCadRoutingAvailable": true,
+    "fabricationPackageAvailable": true,
+    "physicalLeakageTestCompleted": false,
+    "mechanicalEnclosureSignoffCompleted": false,
+    "productionReleased": false
+  }
+}

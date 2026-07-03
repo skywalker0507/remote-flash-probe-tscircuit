@@ -25,6 +25,7 @@
     "check:phase4": "node scripts/check-phase4.mjs",
     "bom": "node scripts/generate-bom.mjs",
     "fab:jlcpcb": "npm run bom && node scripts/generate-jlcpcb-fab.mjs && npm run check:phase4",
+    "handoff:check": "npm run build && npm run bom && node scripts/check-atopile-handoff.mjs",
     "verify": "npm run typecheck && npm run check:netlist && npm run check:pins && npm run check:schematic && npm run check:placement && npm run build && npm run preview:clean && npm run check:phase1 && npm run check:phase2 && npm run bom",
     "verify:phase3": "npm run check:phase3",
     "start": "npm run dev",

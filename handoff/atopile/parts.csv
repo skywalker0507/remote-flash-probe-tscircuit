@@ -1,0 +1,33 @@
+Category,References,Quantity,Manufacturer Part Number,Value,Exact footprint intent,Datasheet or manufacturer page,Substitution policy
+MCU,U1,1,ESP32-S3-WROOM-1-N16R8,,Espressif ESP32-S3-WROOM-1 land pattern with 41 logical pins and split EPAD physical pads,https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf,No substitution
+USB connector,J1,1,USB4105-GF-A,,GCT USB4105 top-mount horizontal exact 16-contact plus four-shell-stake land pattern,https://gct.co/files/drawings/usb4105.pdf,No similar-looking USB-C footprint
+USB ESD,U2,1,USBLC6-2SC6,,SOT-23-6 exact channel pin mapping,https://www.st.com/resource/en/datasheet/usblc6-2.pdf,Only verified pin-compatible low-capacitance equivalent
+Buck regulator,U3,1,AP63203WU-7,,Diodes W6 TSOT-23-6 exact pin map,https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf,No substitution without power redesign
+Signal switch,U4,1,TMUX1574PWR,,TI PW TSSOP-16 4.4x5 mm P0.65 mm,https://www.ti.com/lit/ds/symlink/tmux1574.pdf,No direction translator substitution
+Supervisor,U5,1,TLV803EA26RDBZR,,TI DBZ SOT-23 pin1 RESET pin2 GND pin3 VDD,https://www.ti.com/lit/ds/symlink/tlv803e.pdf,Must retain 2.64 V threshold 200 ms delay and open drain
+PMOS,Q2,1,AO3401A,,SOT-23 pin1 G pin2 S pin3 D,https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf,No pin-map substitution
+NMOS,Q5,1,AO3400A,,SOT-23 pin1 G pin2 S pin3 D,https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf,No pin-map substitution
+NMOS,"Q1 Q3 Q4",3,2N7002LT1G,,SOT-23 pin1 G pin2 S pin3 D,https://www.onsemi.com/pdf/datasheet/2n7002l-d.pdf,Only verified pin-compatible part
+Target header,J2,1,TSW-108-07-L-S,,1x8 vertical THT P2.54 mm Samtec square posts,https://www.samtec.com/products/tsw-108-07-l-s,Mechanical equivalent requires approval
+Target JST,J3,1,SM08B-GHS-TB(LF)(SN),,JST GH horizontal SMT 1x8 P1.25 mm plus two hold-downs,https://jst.de/produkt/1162/579148-02,No top-entry substitution
+Expansion header,J4,1,TSW-107-07-L-S,,1x7 vertical THT P2.54 mm Samtec square posts,https://www.samtec.com/products/tsw,Mechanical equivalent requires approval
+Input fuse,F1,1,1206L075/16WR,750mA,Fuse 1206 3216 metric,https://www.littelfuse.com/products/polyswitch-resettable-pptcs/surface-mount/1206l.aspx,Hold current and USB behavior must remain justified
+VBUS TVS,D1,1,SMBJ5.0A,,SMB diode land pattern,https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj.aspx,Verified 5 V unidirectional TVS equivalent allowed
+Target ESD,"D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12 D13 D14 D15",14,"PESD3V3U1UL,315",,Nexperia SOD882 DFN1006-2 exact polarity,https://www.nexperia.com/product/PESD3V3U1UL-Q,Only verified rail-less low-capacitance equivalent
+Inductor,L1,1,SWPA4020S4R7MT,4.7uH,Sunlord SWPA4020S exact land pattern,https://www.sunlordinc.com,Inductance current saturation and DCR require revalidation
+Button,"SW1 SW2",2,PTS636SMG25SMTRLFS,,C&K PTS636 6.0x3.5 mm exact land pattern,https://www.ckswitches.com/products/switches/product-details/Tactile/PTS636/,Mechanical equivalent requires approval
+Green LED,LED1,1,LTST-C190KGKT,,LED 0603 1608 metric,https://optoelectronics.liteon.com,Verified polarity and color equivalent allowed
+Blue LED,LED2,1,LTST-C190TBKT,,LED 0603 1608 metric,https://optoelectronics.liteon.com,Verified polarity and color equivalent allowed
+Capacitor,"C1 C5 C8",3,GRM188R71C104KA01D,100nF,C 0603 1608 metric,https://www.murata.com,Same dielectric voltage size and tolerance allowed after BOM review
+Capacitor,"C2 C4",2,GRM21BR61A106KE19L,10uF,C 0805 2012 metric,https://www.murata.com,Same effective capacitance voltage and size after DC-bias review
+Capacitor,C3,1,GRM188R60J105KA01D,1uF,C 0603 1608 metric,https://www.murata.com,Same dielectric voltage size and tolerance allowed
+Capacitor,"C6 C7",2,GRM21BR60J226ME39L,22uF,C 0805 2012 metric,https://www.murata.com,Same effective capacitance voltage and size after DC-bias review
+Capacitor,C9,1,GRM188R71H472KA01D,4.7nF,C 0603 1608 metric,https://www.murata.com,Same dielectric voltage size and tolerance allowed
+Resistor,"R1 R7 R18",3,RC0603FR-0710KL,10k,R 0603 1608 metric,https://www.yageo.com,Same value tolerance power and size allowed
+Resistor,"R2 R3",2,RC0603FR-075K1L,5.1k,R 0603 1608 metric,https://www.yageo.com,Same value tolerance power and size allowed
+Resistor,"R4 R5",2,RC0603FR-0722RL,22,R 0603 1608 metric,https://www.yageo.com,Same value tolerance power and size allowed
+Resistor,R6,1,RC0603JR-070RL,0,R 0603 1608 metric,https://www.yageo.com,Keep explicit configurable shield link
+Resistor,"R8 R9",2,RC0603FR-0747RL,47,R 0603 1608 metric,https://www.yageo.com,Same value tolerance power and size allowed
+Resistor,"R10 R11 R19 R20",4,RC0603FR-071KL,1k,R 0603 1608 metric,https://www.yageo.com,Same value tolerance power and size allowed
+Resistor,"R16 R17",2,RC0603FR-071ML,1M,R 0603 1608 metric,https://www.yageo.com,Divider pair must retain matching value and tolerance
+Resistor,"R12 R13 R14 R15 R21 R22",6,RC0603FR-07100KL,100k,R 0603 1608 metric,https://www.yageo.com,Same value tolerance power and size allowed

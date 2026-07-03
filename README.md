@@ -83,3 +83,8 @@ See [docs/phase-2-review.md](docs/phase-2-review.md) for the current review,
 For future projects, start with
 [docs/pcb-development-playbook.md](docs/pcb-development-playbook.md) and copy
 the generic scripts described in [pcb-toolkit/README.md](pcb-toolkit/README.md).
+
+A compact, tool-neutral handoff for a clean atopile comparison is available at
+[handoff/atopile/README.md](handoff/atopile/README.md). It contains the exact
+hardware specification, structured pin/board data, BOM, acceptance gates,
+bootstrap prompt and comparison scorecard without the old autorouting history.
